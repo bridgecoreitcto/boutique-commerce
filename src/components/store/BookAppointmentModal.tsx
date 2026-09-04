@@ -25,8 +25,8 @@ export interface BookAppointmentModalProps {
 const CONSULTATION_TYPES = [
   {
     id: "bridal",
-    title: "Bridal & Trousseau Curation",
-    description: "Exclusive Kanjeevaram, Paithani & Banarasi bridal drapes",
+    title: "Bridal & Wedding Sarees",
+    description: "Exclusive Kanjeevaram, Gadwal, Uppada & festive bridal silks",
     icon: Sparkles,
   },
   {

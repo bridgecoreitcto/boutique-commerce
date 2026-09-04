@@ -2,22 +2,22 @@
 
 @layer base {
   :root {
-    --color-primary: #641A1E;
-    --color-primary-fg: #FFFDF9;
-    --color-secondary: #3D1115;
-    --color-secondary-fg: #FFFDF9;
-    --color-accent: #B88932;
-    --color-accent-muted: #D4B06A;
-    --color-accent-fg: #241612;
-    --color-background: #F7F0E5;
-    --color-surface: #EFE2D0;
-    --color-surface-card: #FFFDF9;
-    --color-text-primary: #241612;
-    --color-text-secondary: #5C4640;
-    --color-text-muted: #8E7973;
-    --color-border: #E2D3C0;
-    --color-border-gold: #B88932;
-    --color-gold-glow: rgba(184, 137, 50, 0.25);
+    --color-primary: #111111;
+    --color-primary-fg: #FFFFFF;
+    --color-secondary: #24201A;
+    --color-secondary-fg: #FFFFFF;
+    --color-accent: #D4AF37;
+    --color-accent-muted: #F3D98A;
+    --color-accent-fg: #111111;
+    --color-background: #FFFFFF;
+    --color-surface: #FCFBF7;
+    --color-surface-card: #FFFFFF;
+    --color-text-primary: #111111;
+    --color-text-secondary: #444444;
+    --color-text-muted: #707070;
+    --color-border: #EFECE6;
+    --color-border-gold: #D4AF37;
+    --color-gold-glow: rgba(212, 175, 55, 0.35);
     --font-heading-family: var(--font-cormorant), var(--font-playfair), 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
     --font-body-family: var(--font-inter), var(--font-jakarta), 'Inter', sans-serif;
     --font-heading-weight: 500;
@@ -54,33 +54,18 @@
 .gold-shimmer {
   background: linear-gradient(
     90deg,
-    rgba(184, 137, 50, 0.1) 0%,
-    rgba(212, 176, 106, 0.5) 50%,
-    rgba(184, 137, 50, 0.1) 100%
+    rgba(212, 175, 55, 0.15) 0%,
+    rgba(243, 217, 138, 0.6) 50%,
+    rgba(212, 175, 55, 0.15) 100%
   );
   background-size: 200% 100%;
   animation: shimmer 3s infinite;
 }
 
 .gold-gradient-text {
-  background: linear-gradient(135deg, #B88932 0%, #D4B06A 50%, #B88932 100%);
+  background: linear-gradient(135deg, #D4AF37 0%, #F5DE98 50%, #C59B27 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-}
-
-.gold-border-ornament {
-  position: relative;
-}
-
-.gold-border-ornament::after {
-  content: "";
-  position: absolute;
-  bottom: -8px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 48px;
-  height: 1.5px;
-  background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
 }
 
 @keyframes shimmer {

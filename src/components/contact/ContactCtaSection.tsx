@@ -7,7 +7,6 @@ import { Section } from "@/components/common/Section";
 import { Container } from "@/components/common/Container";
 import { Heading } from "@/components/common/Heading";
 import { Badge } from "@/components/common/Badge";
-import { Button } from "@/components/common/Button";
 
 export function ContactCtaSection({
   tenant,
@@ -20,41 +19,40 @@ export function ContactCtaSection({
 }) {
   const { content, ui } = translations;
 
-  const title = content["contactCta.title"] || "Discover the Timeless Beauty of Handloom";
+  const title = content["contactCta.title"] || "Need Help Choosing Your Saree?";
   const description =
     content["contactCta.description"] ||
-    "Connect with our senior bridal consultants directly on WhatsApp for custom weaves, private consultations, and worldwide boutique dispatch.";
+    "Chat with our saree experts directly on WhatsApp for 1-on-1 video calls, custom colors, and worldwide doorstep delivery.";
 
   const whatsappUrl = `https://wa.me/${tenant.contact.whatsappNumber.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
-    tenant.contact.whatsappMessage || "Hello, I would like to schedule a private bridal styling consultation."
+    tenant.contact.whatsappMessage || "Hello Swarna, I need help choosing a saree."
   )}`;
 
   return (
-    <Section variant="primary" padding="xl" className="text-white relative overflow-hidden bg-gradient-to-b from-[var(--color-primary)] to-[var(--color-secondary)]">
-      {/* Decorative Gold Filigree Glow & Ambient Lighting */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-[var(--color-accent)]/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute inset-4 sm:inset-8 border border-[var(--color-border-gold)]/20 rounded-[var(--radius-md)] pointer-events-none" />
+    <Section variant="default" padding="xl" className="bg-[#FCFBF7] border-t border-[#EFECE6] relative overflow-hidden text-center">
+      {/* Decorative Gold Filigree Glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#D4AF37]/15 rounded-full blur-3xl pointer-events-none" />
 
-      <Container size="md" className="relative z-10 text-center space-y-6 sm:space-y-8 py-4 sm:py-8">
+      <Container size="md" className="relative z-10 space-y-6 sm:space-y-8 py-4 sm:py-8">
         <div className="flex justify-center">
           <Badge
             variant="gold"
-            className="bg-black/40 text-[var(--color-accent)] border-[var(--color-border-gold)]/80 backdrop-blur-md px-4 py-1.5 shadow-md tracking-[0.25em]"
+            className="bg-white text-[#8C6D23] border-2 border-[#D4AF37] px-4 py-1.5 shadow-[0_2px_12px_rgba(212,175,55,0.2)] tracking-[0.2em] font-semibold"
           >
-            <Sparkles className="h-3.5 w-3.5 mr-1 text-[var(--color-accent)]" />
-            <span>{ui["sections.contactCta.badge"] || "Personalized Styling"}</span>
+            <Sparkles className="h-3.5 w-3.5 mr-1 text-[#D4AF37]" />
+            <span>{ui["sections.contactCta.badge"] || "We Are Here to Help"}</span>
           </Badge>
         </div>
 
         <Heading
           as="h2"
           size="display"
-          className="text-white font-normal max-w-2xl mx-auto text-3xl sm:text-5xl md:text-6xl drop-shadow-md"
+          className="text-[#111111] font-normal max-w-2xl mx-auto text-3xl sm:text-5xl md:text-5xl"
         >
           {title}
         </Heading>
 
-        <p className="text-xs sm:text-base text-white/85 max-w-xl mx-auto font-light leading-relaxed px-2">
+        <p className="text-xs sm:text-base text-[#444444] max-w-xl mx-auto font-normal leading-relaxed px-2">
           {description}
         </p>
 
@@ -65,21 +63,23 @@ export function ContactCtaSection({
             rel="noopener noreferrer"
             className="w-full sm:w-auto"
           >
-            <Button variant="gold" size="lg" className="w-full sm:w-auto min-w-[240px] gap-2 shadow-lg">
-              <MessageCircle className="h-5 w-5" />
-              <span>{ui["common.inquireNow"] || "Inquire on WhatsApp"}</span>
-            </Button>
+            <button
+              type="button"
+              className="w-full sm:w-auto min-w-[240px] px-8 py-4 rounded-[var(--radius-md)] bg-gradient-to-r from-[#D4AF37] via-[#F3D98A] to-[#C59B27] text-[#111111] font-bold text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_20px_rgba(212,175,55,0.35)] hover:shadow-[0_6px_28px_rgba(212,175,55,0.5)] hover:scale-[1.02] transition-all duration-300 inline-flex items-center justify-center gap-2 cursor-pointer border border-[#E8C55E]"
+            >
+              <MessageCircle className="h-5 w-5 text-[#111111]" />
+              <span>{ui["common.inquireNow"] || "Chat on WhatsApp"}</span>
+            </button>
           </a>
 
           <Link href={`/${locale}/collection`} className="w-full sm:w-auto">
-            <Button
-              variant="outline"
-              size="lg"
-              className="w-full sm:w-auto min-w-[200px] border-white/50 text-white hover:bg-white/10 hover:border-white gap-2"
+            <button
+              type="button"
+              className="w-full sm:w-auto min-w-[200px] px-8 py-4 rounded-[var(--radius-md)] bg-white text-[#111111] font-bold text-xs sm:text-sm uppercase tracking-wider border-2 border-[#D4AF37] shadow-sm hover:bg-[#FDFBF7] hover:border-[#B88B2A] hover:shadow-[0_4px_20px_rgba(212,175,55,0.25)] hover:scale-[1.02] transition-all duration-300 inline-flex items-center justify-center gap-2 cursor-pointer"
             >
-              <ArrowRight className="h-4 w-4 text-[var(--color-accent)]" />
-              <span>{ui["common.viewAll"] || "Explore Collection"}</span>
-            </Button>
+              <span>{ui["common.viewAll"] || "View All Sarees"}</span>
+              <ArrowRight className="h-4 w-4 text-[#D4AF37]" />
+            </button>
           </Link>
         </div>
       </Container>

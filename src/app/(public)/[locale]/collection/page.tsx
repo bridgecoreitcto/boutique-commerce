@@ -13,8 +13,8 @@ import { ContactCtaSection } from "@/components/contact/ContactCtaSection";
 
 export async function generateMetadata() {
   return {
-    title: "Artisanal Silk & Handloom Collections",
-    description: "Explore our signature Kanjeevaram bridal silks, Banarasi brocades, Paithani masterworks, and custom trousseau drapes.",
+    title: "Indian & Handloom Saree Collections",
+    description: "Explore our pure Kanjeevaram bridal silks, Gadwal handloom, Pochampally Ikkat, and Uppada sarees.",
   };
 }
 
@@ -30,39 +30,39 @@ export default async function CollectionPage({ params }: { params: Promise<{ loc
 
   const collections = [
     {
-      title: "Royal Crimson Kanjeevaram",
-      category: "Bridal Heirloom",
-      description: "Authentic Korvai pure mulberry silk woven with heavy 2g real gold zari borders and floral temple motifs.",
+      title: "Pure Kanjeevaram Silk",
+      category: "Bridal Silk Saree",
+      description: "Authentic pure mulberry silk woven with rich gold zari borders and traditional temple motifs.",
       image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80",
     },
     {
-      title: "Banarasi Kadwa Gold Brocade",
-      category: "Varanasi Heritage",
-      description: "Hand-engraved Jangla floral vines with fine silver-gilt resham embroidery on dark midnight burgundy silk.",
+      title: "Handloom Gadwal Saree",
+      category: "Handloom Weave",
+      description: "Lightweight cotton body hand-interlocked with rich pure silk and gold zari borders.",
       image: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=800&q=80",
     },
     {
-      title: "Emerald Paithani Peacock Weave",
-      category: "Maharashtra Royal",
-      description: "Traditional Asawali flowering vines with an opulent hand-interlocked pure gold tissue pallu and peacock medallions.",
+      title: "Pochampally Ikkat Silk",
+      category: "Handloom Weave",
+      description: "Traditional geometric tie-and-dye patterns handwoven with vibrant natural colors and silk.",
       image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=800&q=80",
     },
     {
-      title: "Pastel Ivory Tissue Organza",
-      category: "Haute Couture",
-      description: "Ethereal translucent tissue embellished with micro-pearls, cut-dana beads, and hand-stitched zardozi borders.",
+      title: "Uppada Jamdani Silk",
+      category: "Lightweight Silk Saree",
+      description: "Feather-light pure silk handwoven with intricate floral motifs in pure gold and silver zari.",
       image: "https://images.unsplash.com/photo-1596704017254-9b121068fb31?auto=format&fit=crop&w=800&q=80",
     },
     {
-      title: "Dharmavaram Temple Gold Silk",
-      category: "South Indian Classic",
-      description: "Contrast double-warp border featuring intricate gopuram motifs and heavy gold buttis across the body.",
+      title: "Dharmavaram Temple Silk",
+      category: "Wedding Saree",
+      description: "Rich double-shade contrast borders with broad temple designs and pure zari brocade work.",
       image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80",
     },
     {
-      title: "Chanderi Gold Jaal Saree",
-      category: "Royal Gwalior Edit",
-      description: "Lightweight silk-cotton blend with gossamer gold zari jaal work, perfect for regal summer festivities.",
+      title: "Mangalagiri Handloom Cotton",
+      category: "Festive & Daily Wear",
+      description: "Soft breathable pure cotton with Nizam zari border, woven by traditional Andhra weavers.",
       image: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=800&q=80",
     },
   ];

@@ -4,8 +4,16 @@ import { TranslationDictionary } from "@/i18n/types";
 
 export type SectionType =
   | "hero"
+  | "introLegacy"
+  | "collectionsGrid"
+  | "trustBar"
+  | "shopByFabric"
+  | "bestSellers"
+  | "videoShopping"
   | "brandStory"
   | "values"
+  | "reviews"
+  | "trustRibbon"
   | "collection"
   | "store"
   | "instagram"

@@ -3,11 +3,10 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Phone, Calendar } from "lucide-react";
+import { Menu, X, Phone, Video, Search, ShoppingBag } from "lucide-react";
 import { useTenant } from "@/tenant/tenant.context";
 import { LanguageSwitcher } from "./LanguageSwitcher";
-import { Button } from "@/components/common/Button";
-import { Container } from "@/components/common/Container";
+import { AnnouncementBar } from "./AnnouncementBar";
 import { LotusIcon } from "@/components/common/LotusIcon";
 import { BookAppointmentModal } from "@/components/store/BookAppointmentModal";
 import { cn } from "@/lib/utils";
@@ -33,155 +32,160 @@ export function Header({ locale, ui }: HeaderProps) {
   }, []);
 
   const navLinks = [
-    { href: `/${locale}`, label: ui["nav.home"] || "Home" },
-    { href: `/${locale}/about`, label: ui["nav.about"] || "Our Heritage" },
-    { href: `/${locale}/collection`, label: ui["nav.collection"] || "Collections" },
-    { href: `/${locale}/visit-us`, label: ui["nav.visitUs"] || "Visit Boutique" },
-    { href: `/${locale}/contact`, label: ui["nav.contact"] || "Concierge" },
+    { href: `/${locale}`, label: ui["nav.home"] || "HOME" },
+    { href: `/${locale}/collection?category=kanjeevaram`, label: ui["nav.kanjeevaram"] || "KANJEEVARAM" },
+    { href: `/${locale}/collection?category=gadwal`, label: ui["nav.gadwal"] || "GADWAL" },
+    { href: `/${locale}/collection?category=pochampally`, label: ui["nav.pochampally"] || "POCHAMPALLY" },
+    { href: `/${locale}/collection?category=uppada`, label: ui["nav.uppada"] || "UPPADA" },
+    { href: `/${locale}#collections-grid`, label: ui["nav.shopByCategory"] || "SHOP BY CATEGORY" },
+    { href: `/${locale}#customer-reviews`, label: ui["sections.reviews.badge"] || "REVIEWS" },
+    { href: `/${locale}/visit-us`, label: ui["nav.visitUs"] || "VISIT STORE" },
+    { href: `/${locale}/contact`, label: ui["nav.contact"] || "CONTACT US" },
   ];
 
   return (
     <>
+      {/* Top Announcement Bar */}
+      <AnnouncementBar tenant={tenant} ui={ui} />
+
       <header
         className={cn(
-          "sticky top-0 z-40 w-full transition-all duration-300",
-          isScrolled
-            ? "bg-[var(--color-background)]/95 backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.04)] border-b border-[var(--color-border)] py-3"
-            : "bg-[var(--color-background)]/85 backdrop-blur-sm border-b border-[var(--color-border)]/60 py-4 sm:py-5"
+          "sticky top-0 z-40 w-full transition-all duration-300 bg-white border-b border-[#EFECE6]",
+          isScrolled ? "shadow-[0_4px_20px_rgba(212,175,55,0.12)] py-2" : "py-3"
         )}
       >
-        {/* Top subtle golden hairline accent */}
-        <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[var(--color-accent)] to-transparent opacity-60" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          {/* Top Row: Mobile Menu | Centered Brand Logo | Right Actions */}
+          <div className="flex items-center justify-between gap-4 py-1">
+            {/* Left: Mobile hamburger or Search on desktop */}
+            <div className="flex items-center gap-3">
+              <button
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="lg:hidden p-1.5 rounded-xs text-[#111111] hover:bg-[#FCFBF7] cursor-pointer"
+                aria-label="Toggle Menu"
+              >
+                {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              </button>
 
-        <Container size="xl">
-          <div className="flex items-center justify-between">
-            {/* Brand Logo & Name */}
+              <Link
+                href={`/${locale}/collection`}
+                className="hidden lg:flex items-center gap-1.5 text-xs text-[#666666] hover:text-[#D4AF37] transition-colors"
+              >
+                <Search className="h-4 w-4" />
+                <span className="text-[11px] tracking-wider uppercase font-medium">Search Sarees</span>
+              </Link>
+            </div>
+
+            {/* Center: Brand Logo */}
             <Link
               href={`/${locale}`}
-              className="group flex items-center gap-3 text-left focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded-xs p-1 -m-1"
+              className="flex flex-col items-center text-center group py-1"
             >
-              <div className="p-1.5 rounded-full bg-[var(--color-surface)] border border-[var(--color-border-gold)]/60 text-[var(--color-accent)] group-hover:scale-105 transition-transform duration-300 shadow-xs">
-                <LotusIcon size={24} />
+              <div className="text-[#D4AF37] group-hover:scale-105 transition-transform duration-300 mb-1">
+                <LotusIcon size={28} />
               </div>
-              <div className="flex flex-col">
-                <span className="font-[family-name:var(--font-heading-family)] text-2xl sm:text-3xl font-medium tracking-[0.18em] uppercase text-[var(--color-primary)] transition-colors group-hover:text-[var(--color-accent)]">
-                  {tenant.branding.brandName}
-                </span>
-                {tenant.branding.tagline && (
-                  <span className="hidden sm:inline-block text-[8.5px] uppercase tracking-[0.22em] text-[var(--color-text-muted)] font-medium -mt-0.5">
-                    {tenant.branding.tagline}
-                  </span>
-                )}
-              </div>
+              <span className="font-[family-name:var(--font-heading-family)] text-2xl sm:text-3xl font-semibold tracking-[0.22em] uppercase text-[#111111] leading-tight group-hover:text-[#D4AF37] transition-colors">
+                {tenant.branding.brandName}
+              </span>
+              <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.35em] text-[#D4AF37] font-semibold mt-0.5">
+                {tenant.branding.tagline || "INDIAN & HANDLOOM SAREES"}
+              </span>
             </Link>
 
-            {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center gap-8" aria-label="Main Navigation">
-              {navLinks.map((link) => {
-                const isActive = pathname === link.href;
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className={cn(
-                      "text-xs uppercase tracking-[0.2em] font-medium transition-colors duration-200 relative py-1.5 focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded-xs",
-                      isActive
-                        ? "text-[var(--color-primary)] font-semibold"
-                        : "text-[var(--color-text-secondary)] hover:text-[var(--color-primary)]"
-                    )}
-                  >
-                    {link.label}
-                    {isActive && (
-                      <span className="absolute bottom-0 left-0 w-full h-[1.5px] bg-gradient-to-r from-[var(--color-accent)] via-[var(--color-accent-muted)] to-[var(--color-accent)] animate-in fade-in duration-300" />
-                    )}
-                  </Link>
-                );
-              })}
-            </nav>
-
-            {/* Right Action Bar */}
-            <div className="flex items-center gap-2.5 sm:gap-3.5">
+            {/* Right: Actions */}
+            <div className="flex items-center gap-3 sm:gap-4">
               <LanguageSwitcher currentLocale={locale} variant="header" />
 
-              {/* Elevated Book Appointment CTA Button */}
+              {/* Video Call CTA Pill */}
               <button
                 type="button"
                 onClick={() => setIsAppointmentModalOpen(true)}
-                className="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-secondary)] text-[var(--color-accent)] border border-[var(--color-border-gold)]/80 hover:border-[var(--color-accent)] hover:shadow-[0_4px_20px_var(--color-gold-glow)] transition-all duration-300 font-semibold text-xs tracking-wider uppercase group cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] shadow-xs"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[#111111] border-2 border-[#D4AF37] hover:bg-[#FFFDF9] hover:border-[#B88B2A] hover:shadow-[0_2px_12px_rgba(212,175,55,0.3)] transition-all text-[11px] font-bold tracking-wide uppercase cursor-pointer"
               >
-                <Calendar className="h-3.5 w-3.5 text-[var(--color-accent)] group-hover:scale-110 transition-transform duration-200" />
-                <span>{ui["nav.bookAppointment"] || "Book Appointment"}</span>
+                <Video className="h-3.5 w-3.5 text-[#D4AF37]" />
+                <span>Video Call</span>
               </button>
 
-              {/* Mobile Hamburger Toggle */}
-              <button
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="lg:hidden p-2 rounded-[var(--radius-sm)] text-[var(--color-text-primary)] hover:bg-[var(--color-surface)] cursor-pointer focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
-                aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-                aria-expanded={mobileMenuOpen}
+              {/* Shopping Bag / Cart */}
+              <Link
+                href={`/${locale}/collection`}
+                className="text-[#111111] hover:text-[#D4AF37] transition-colors p-1"
+                aria-label="View Collections"
               >
-                {mobileMenuOpen ? (
-                  <X className="h-6 w-6" />
-                ) : (
-                  <Menu className="h-6 w-6" />
-                )}
-              </button>
+                <ShoppingBag className="h-5 w-5" />
+              </Link>
             </div>
           </div>
 
-          {/* Mobile Navigation Drawer */}
-          {mobileMenuOpen && (
-            <div className="lg:hidden mt-4 pt-4 border-t border-[var(--color-border)] animate-in slide-in-from-top-3 duration-250">
-              <nav className="flex flex-col space-y-2 pb-4" aria-label="Mobile Navigation">
-                {navLinks.map((link) => {
-                  const isActive = pathname === link.href;
-                  return (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={cn(
-                        "px-3.5 py-2.5 text-xs uppercase tracking-[0.18em] font-medium rounded-[var(--radius-sm)] transition-colors",
-                        isActive
-                          ? "bg-[var(--color-surface)] text-[var(--color-primary)] font-semibold border-l-2 border-[var(--color-accent)]"
-                          : "text-[var(--color-text-secondary)] hover:bg-[var(--color-surface)]/60 hover:text-[var(--color-text-primary)]"
-                      )}
-                    >
-                      {link.label}
-                    </Link>
-                  );
-                })}
+          {/* Bottom Row: Centered Desktop Navigation Bar */}
+          <nav
+            aria-label="Main Navigation"
+            className="hidden lg:flex items-center justify-center gap-6 xl:gap-8 pt-3 pb-1 border-t border-[#EFECE6] mt-2"
+          >
+            {navLinks.map((link) => {
+              const isActive =
+                pathname === link.href ||
+                (link.href !== `/${locale}` && pathname.startsWith(link.href));
+              return (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  className={cn(
+                    "text-[11px] xl:text-[12px] uppercase font-bold tracking-[0.14em] transition-colors duration-200 py-1 border-b-2",
+                    isActive
+                      ? "text-[#D4AF37] border-[#D4AF37]"
+                      : "text-[#222222] border-transparent hover:text-[#D4AF37] hover:border-[#D4AF37]/50"
+                  )}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+          </nav>
 
-                <div className="pt-3 flex flex-col gap-2.5 border-t border-[var(--color-border)]/60 mt-2">
+          {/* Mobile Drawer */}
+          {mobileMenuOpen && (
+            <div className="lg:hidden mt-3 pt-3 border-t border-[#EFECE6] animate-in slide-in-from-top-2 duration-200">
+              <nav className="flex flex-col space-y-1 pb-3 text-left">
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="px-3 py-2 text-xs uppercase tracking-[0.16em] font-medium text-[#111111] hover:bg-[#FCFBF7] rounded-xs"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+
+                <div className="pt-3 flex flex-col gap-2 border-t border-[#EFECE6] mt-2">
                   <button
                     type="button"
                     onClick={() => {
                       setMobileMenuOpen(false);
                       setIsAppointmentModalOpen(true);
                     }}
-                    className="w-full flex items-center justify-center gap-2.5 py-3 px-4 rounded-[var(--radius-md)] bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-secondary)] text-[var(--color-accent)] font-semibold text-xs uppercase tracking-wider shadow-md hover:shadow-lg border border-[var(--color-border-gold)] cursor-pointer"
+                    className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-full bg-[#FCFBF7] text-[#111111] border-2 border-[#D4AF37] font-bold text-xs uppercase tracking-wider shadow-xs"
                   >
-                    <Calendar className="h-4 w-4 text-[var(--color-accent)]" />
-                    <span>{ui["nav.bookAppointment"] || "Book Appointment"}</span>
+                    <Video className="h-4 w-4 text-[#D4AF37]" />
+                    <span>Book Live Video Call</span>
                   </button>
 
                   <a
                     href={`tel:${tenant.contact.phone.replace(/[^0-9+]/g, "")}`}
-                    className="w-full"
+                    className="w-full flex items-center justify-center gap-2 py-2 px-4 rounded-full border border-[#EFECE6] text-xs text-[#222222]"
                   >
-                    <Button variant="outline" size="sm" className="w-full gap-2 border-[var(--color-border)]">
-                      <Phone className="h-4 w-4 text-[var(--color-accent)]" />
-                      <span>{ui["common.callNow"] || "Call Boutique"}</span>
-                    </Button>
+                    <Phone className="h-3.5 w-3.5 text-[#D4AF37]" />
+                    <span>Call Store: {tenant.contact.phone}</span>
                   </a>
                 </div>
               </nav>
             </div>
           )}
-        </Container>
+        </div>
       </header>
 
-      {/* Interactive Luxury Concierge Booking Dialog */}
+      {/* Appointment Modal */}
       <BookAppointmentModal
         isOpen={isAppointmentModalOpen}
         onClose={() => setIsAppointmentModalOpen(false)}

@@ -1,6 +1,8 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import Link from "next/link";
-import { Phone, Mail, MapPin, Instagram, Facebook, MessageCircle } from "lucide-react";
+import { Phone, Mail, MapPin, Instagram, Facebook, MessageCircle, Send, Check } from "lucide-react";
 import { TenantConfig } from "@/tenant/types";
 import { Container } from "@/components/common/Container";
 import { LotusIcon } from "@/components/common/LotusIcon";
@@ -15,189 +17,228 @@ export interface FooterProps {
 export function Footer({ tenant, locale, ui }: FooterProps) {
   const currentYear = new Date().getFullYear();
   const whatsappUrl = `https://wa.me/${tenant.contact.whatsappNumber.replace(/[^0-9]/g, "")}`;
+  const [newsletterEmail, setNewsletterEmail] = useState("");
+  const [isSubscribed, setIsSubscribed] = useState(false);
+
+  const handleSubscribe = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (newsletterEmail.trim()) {
+      setIsSubscribed(true);
+      setNewsletterEmail("");
+    }
+  };
 
   return (
-    <footer className="bg-[var(--color-secondary)] text-[var(--color-secondary-fg)] border-t border-[var(--color-border-gold)]/40 pt-16 pb-12 relative">
-      {/* Top subtle golden hairline accent */}
-      <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[var(--color-accent)] to-transparent opacity-70" />
-
+    <footer className="bg-[#FCFBF7] text-[#111111] border-t border-[#EFECE6] pt-14 pb-10 relative">
       <Container size="xl">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 pb-12 border-b border-white/10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 pb-10 border-b border-[#EFECE6] text-left">
           {/* Column 1: Brand & Heritage */}
-          <div className="space-y-4 text-left">
+          <div className="space-y-4">
             <div className="flex items-center gap-2.5">
-              <div className="p-1.5 rounded-full bg-white/5 border border-[var(--color-border-gold)]/60 text-[var(--color-accent)] shrink-0">
-                <LotusIcon size={20} />
+              <div className="text-[#D4AF37] shrink-0">
+                <LotusIcon size={24} />
               </div>
-              <h3 className="font-[family-name:var(--font-heading-family)] text-2xl tracking-[0.18em] uppercase text-[var(--color-accent)] font-medium">
+              <h3 className="font-[family-name:var(--font-heading-family)] text-xl tracking-[0.16em] uppercase text-[#111111] font-semibold">
                 {tenant.branding.brandName}
               </h3>
             </div>
-            <p className="text-xs text-white/75 leading-relaxed max-w-sm font-light">
+            <p className="text-xs text-[#555555] leading-relaxed max-w-sm font-normal">
               {tenant.branding.tagline ||
-                "Dedicated to the preservation of authentic Indian silk weaving traditions and artisanal mastery."}
+                "Authentic Indian & handloom sarees directly from traditional master weavers with 100% Silk Mark certification."}
             </p>
-            <div className="pt-2">
+
+            <div className="pt-1">
               <LanguageSwitcher currentLocale={locale} variant="footer" />
             </div>
           </div>
 
-          {/* Column 2: Navigation Links */}
-          <div className="space-y-4 text-left">
-            <h4 className="text-xs uppercase tracking-[0.2em] font-semibold text-[var(--color-accent)]">
-              Curations & Boutique
+          {/* Column 2: Saree Categories */}
+          <div className="space-y-3">
+            <h4 className="text-xs uppercase tracking-[0.2em] font-bold text-[#111111]">
+              Saree Categories
             </h4>
-            <ul className="space-y-2.5 text-xs text-white/75 font-light" aria-label="Footer Navigation">
+            <ul className="space-y-2 text-xs text-[#555555] font-normal" aria-label="Footer Navigation">
               <li>
                 <Link
-                  href={`/${locale}`}
-                  className="hover:text-[var(--color-accent)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded-xs py-0.5"
+                  href={`/${locale}/collection?category=kanjeevaram`}
+                  className="hover:text-[#D4AF37] transition-colors"
                 >
-                  {ui["nav.home"] || "Home"}
+                  Kanjeevaram Silk
                 </Link>
               </li>
               <li>
                 <Link
-                  href={`/${locale}/about`}
-                  className="hover:text-[var(--color-accent)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded-xs py-0.5"
+                  href={`/${locale}/collection?category=gadwal`}
+                  className="hover:text-[#D4AF37] transition-colors"
                 >
-                  {ui["nav.about"] || "Our Heritage"}
+                  Gadwal Handloom
                 </Link>
               </li>
               <li>
                 <Link
-                  href={`/${locale}/collection`}
-                  className="hover:text-[var(--color-accent)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded-xs py-0.5"
+                  href={`/${locale}/collection?category=pochampally`}
+                  className="hover:text-[#D4AF37] transition-colors"
                 >
-                  {ui["nav.collection"] || "Collections"}
+                  Pochampally Ikkat
                 </Link>
               </li>
               <li>
                 <Link
-                  href={`/${locale}/visit-us`}
-                  className="hover:text-[var(--color-accent)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded-xs py-0.5"
+                  href={`/${locale}/collection?category=uppada`}
+                  className="hover:text-[#D4AF37] transition-colors"
                 >
-                  {ui["nav.visitUs"] || "Visit Boutique"}
+                  Uppada Silk
                 </Link>
               </li>
               <li>
                 <Link
-                  href={`/${locale}/contact`}
-                  className="hover:text-[var(--color-accent)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded-xs py-0.5"
+                  href={`/${locale}/collection?category=dharmavaram`}
+                  className="hover:text-[#D4AF37] transition-colors"
                 >
-                  {ui["nav.contact"] || "Concierge"}
+                  Dharmavaram Silk
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href={`/${locale}/collection?category=cotton`}
+                  className="hover:text-[#D4AF37] transition-colors"
+                >
+                  Mangalagiri & Cotton
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href={`/${locale}/collection?category=organza`}
+                  className="hover:text-[#D4AF37] transition-colors"
+                >
+                  Organza & Tissue
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href={`/${locale}/collection?category=soft-silk`}
+                  className="hover:text-[#D4AF37] transition-colors"
+                >
+                  Soft Silk & Festive
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: Flagship Store Details */}
-          <div className="space-y-4 text-left">
-            <h4 className="text-xs uppercase tracking-[0.2em] font-semibold text-[var(--color-accent)]">
-              {ui["common.address"] || "Flagship Boutique"}
+          {/* Column 3: Store & Contact */}
+          <div className="space-y-3">
+            <h4 className="text-xs uppercase tracking-[0.2em] font-bold text-[#111111]">
+              Store & Support
             </h4>
-            <div className="space-y-3 text-xs text-white/75 font-light">
-              <p className="flex items-start gap-2.5">
-                <MapPin className="h-4 w-4 text-[var(--color-accent)] shrink-0 mt-0.5" />
+            <div className="space-y-2.5 text-xs text-[#555555] font-normal">
+              <p className="flex items-start gap-2">
+                <MapPin className="h-4 w-4 text-[#D4AF37] shrink-0 mt-0.5" />
                 <span>
-                  {tenant.location.storeName}
-                  <br />
-                  {tenant.location.addressLine1}
-                  {tenant.location.addressLine2 && `, ${tenant.location.addressLine2}`}
+                  {tenant.location.storeName}, {tenant.location.addressLine1}
                   <br />
                   {tenant.location.city}, {tenant.location.state} – {tenant.location.postalCode}
                 </span>
               </p>
-              <div className="pl-6.5 text-[11px] text-white/65 space-y-1">
-                <p>
-                  <span className="font-medium text-white/85">Mon–Sat:</span>{" "}
-                  {tenant.location.openingHours.weekdays}
-                </p>
-                <p>
-                  <span className="font-medium text-white/85">Sun:</span>{" "}
-                  {tenant.location.openingHours.weekends}
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Column 4: Private Concierge */}
-          <div className="space-y-4 text-left">
-            <h4 className="text-xs uppercase tracking-[0.2em] font-semibold text-[var(--color-accent)]">
-              Private Concierge
-            </h4>
-            <ul className="space-y-3 text-xs text-white/75 font-light">
-              <li>
-                <a
-                  href={`tel:${tenant.contact.phone.replace(/[^0-9+]/g, "")}`}
-                  className="flex items-center gap-2.5 hover:text-[var(--color-accent)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded-xs"
-                >
-                  <Phone className="h-4 w-4 text-[var(--color-accent)] shrink-0" />
-                  <span>{tenant.contact.phone}</span>
-                </a>
-              </li>
-              <li>
+              <p className="flex items-center gap-2">
+                <Phone className="h-4 w-4 text-[#D4AF37] shrink-0" />
+                <span>{tenant.contact.phone}</span>
+              </p>
+              <p className="flex items-center gap-2">
+                <Mail className="h-4 w-4 text-[#D4AF37] shrink-0" />
+                <span>{tenant.contact.email}</span>
+              </p>
+              <p>
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2.5 hover:text-[var(--color-accent)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded-xs"
+                  className="inline-flex items-center gap-2 text-[#25D366] font-semibold hover:underline"
                 >
-                  <MessageCircle className="h-4 w-4 text-[#25D366] shrink-0" />
-                  <span>WhatsApp Direct Connect</span>
+                  <MessageCircle className="h-4 w-4" />
+                  <span>WhatsApp Saree Inquiry</span>
                 </a>
-              </li>
-              <li>
-                <a
-                  href={`mailto:${tenant.contact.email}`}
-                  className="flex items-center gap-2.5 hover:text-[var(--color-accent)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded-xs"
-                >
-                  <Mail className="h-4 w-4 text-[var(--color-accent)] shrink-0" />
-                  <span>{tenant.contact.email}</span>
-                </a>
-              </li>
-              {tenant.contact.instagramUrl && (
-                <li>
-                  <a
-                    href={tenant.contact.instagramUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2.5 hover:text-[var(--color-accent)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded-xs"
+              </p>
+            </div>
+          </div>
+
+          {/* Column 4: VIP Club & Newsletter */}
+          <div className="space-y-3">
+            <div className="inline-block bg-[#FFF9EB] border border-[#D4AF37]/50 px-2.5 py-0.5 rounded-xs text-[10px] font-bold uppercase tracking-wider text-[#8C6D23]">
+              VIP Club • 10% Off
+            </div>
+            <h4 className="text-xs uppercase tracking-[0.2em] font-bold text-[#111111]">
+              Join Our VIP Club
+            </h4>
+            <p className="text-xs text-[#555555] font-normal leading-relaxed">
+              Get exclusive first looks at new Indian handloom saree arrivals and festive offers.
+            </p>
+
+            {isSubscribed ? (
+              <div className="p-2.5 rounded-xs bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center gap-1.5 font-medium">
+                <Check className="h-4 w-4 text-emerald-600" />
+                <span>Thank you for subscribing!</span>
+              </div>
+            ) : (
+              <form onSubmit={handleSubscribe} className="space-y-2">
+                <div className="flex">
+                  <input
+                    type="email"
+                    value={newsletterEmail}
+                    onChange={(e) => setNewsletterEmail(e.target.value)}
+                    placeholder="Enter your email"
+                    required
+                    className="w-full px-3 py-2 text-xs rounded-l-xs border border-[#EFECE6] bg-white text-[#111111] focus:outline-none focus:border-[#D4AF37]"
+                  />
+                  <button
+                    type="submit"
+                    className="px-3.5 py-2 rounded-r-xs bg-[#111111] text-white hover:bg-[#D4AF37] hover:text-[#111111] transition-colors text-xs font-bold cursor-pointer"
                   >
-                    <Instagram className="h-4 w-4 text-[var(--color-accent)] shrink-0" />
-                    <span>{tenant.contact.instagramHandle || "Instagram"}</span>
-                  </a>
-                </li>
+                    <Send className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </form>
+            )}
+
+            {/* Social Icons */}
+            <div className="flex items-center gap-3 pt-1">
+              {tenant.contact.instagramUrl && (
+                <a
+                  href={tenant.contact.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#777777] hover:text-[#D4AF37] transition-colors"
+                  aria-label="Instagram"
+                >
+                  <Instagram className="h-4 w-4" />
+                </a>
               )}
               {tenant.contact.facebookUrl && (
-                <li>
-                  <a
-                    href={tenant.contact.facebookUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2.5 hover:text-[var(--color-accent)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded-xs"
-                  >
-                    <Facebook className="h-4 w-4 text-[var(--color-accent)] shrink-0" />
-                    <span>Facebook</span>
-                  </a>
-                </li>
+                <a
+                  href={tenant.contact.facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#777777] hover:text-[#D4AF37] transition-colors"
+                  aria-label="Facebook"
+                >
+                  <Facebook className="h-4 w-4" />
+                </a>
               )}
-            </ul>
+            </div>
           </div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-white/60">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-[#777777]">
           <p>
             © {currentYear} {tenant.branding.brandName.toUpperCase()}. {ui["common.allRightsReserved"] || "All rights reserved."}
           </p>
-          <p className="flex items-center gap-1 text-white/60">
+          <p className="flex items-center gap-1 text-[#777777]">
             <span>Powered by</span>
             <a
               href="https://www.bridgecoreit.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[var(--color-accent)] hover:text-[var(--color-accent-muted)] transition-colors underline-offset-2 hover:underline focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded-xs font-medium"
+              className="text-[#8C6D23] hover:underline font-bold"
             >
               BridgecoreIT
             </a>

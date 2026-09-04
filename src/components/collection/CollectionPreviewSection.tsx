@@ -29,27 +29,27 @@ export function CollectionPreviewSection({
 
   const curatedPieces = [
     {
-      title: content["collection.piece1.title"] || "Pure Silk Sarees",
-      category: content["collection.piece1.category"] || "Royal Kanjeevaram",
-      weave: content["collection.piece1.weave"] || "Pure Mulberry Silk • Real Zari Korvai Border",
+      title: content["collection.piece1.title"] || "Kanjeevaram Silk",
+      category: content["collection.piece1.category"] || "Pure Silk Saree",
+      weave: content["collection.piece1.weave"] || "Pure Silk • Traditional Korvai Zari Border",
       image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80",
     },
     {
-      title: content["collection.piece2.title"] || "Handloom Sarees",
-      category: content["collection.piece2.category"] || "Varanasi Heritage",
-      weave: content["collection.piece2.weave"] || "Jangla Floral Motifs • Pure Katan Silk",
+      title: content["collection.piece2.title"] || "Gadwal Sarees",
+      category: content["collection.piece2.category"] || "Handloom Saree",
+      weave: content["collection.piece2.weave"] || "Pure Cotton & Silk • Handwoven Zari Border",
       image: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=800&q=80",
     },
     {
-      title: content["collection.piece3.title"] || "Festive Collection",
-      category: content["collection.piece3.category"] || "Paithani Royal Weave",
-      weave: content["collection.piece3.weave"] || "Asawali Border • Hand-interlocked Zari Pallu",
+      title: content["collection.piece3.title"] || "Pochampally Ikkat",
+      category: content["collection.piece3.category"] || "Handloom Saree",
+      weave: content["collection.piece3.weave"] || "Geometric Tie & Dye • Pure Silk & Cotton",
       image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=800&q=80",
     },
     {
-      title: content["collection.piece4.title"] || "Bridal Trousseau",
-      category: content["collection.piece4.category"] || "Haute Couture",
-      weave: content["collection.piece4.weave"] || "Handcrafted Zardozi • Heirloom Gold Tissue",
+      title: content["collection.piece4.title"] || "Uppada Silk",
+      category: content["collection.piece4.category"] || "Jamdani Silk Saree",
+      weave: content["collection.piece4.weave"] || "Lightweight Jamdani Weave • Pure Gold Zari",
       image: "https://images.unsplash.com/photo-1596704017254-9b121068fb31?auto=format&fit=crop&w=800&q=80",
     },
   ];

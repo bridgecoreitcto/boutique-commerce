@@ -21,12 +21,14 @@ export function BrandStorySection({
 }) {
   const { content, ui } = translations;
 
-  const title = content["brandStory.title"] || "A Reverence for the Loom, A Legacy of Pure Grace";
+  const title =
+    content["brandStory.title"] ||
+    "Pure Silk & Handloom Sarees Direct from Master Weavers";
   const description =
     content["brandStory.description"] ||
-    `At ${tenant.branding.brandName}, each saree is born from an uncompromising devotion to authentic handloom traditions. From Kanjeevaram pure mulberry silk to exquisite Banarasi gold brocades, our pieces honor centuries of weaver artistry while embracing modern royal aesthetics.`;
+    `Every saree at ${tenant.branding.brandName} is handwoven with pure zari and certified silk by traditional master weavers across India. Direct from our looms to your home with zero middlemen.`;
   const highlight =
-    content["brandStory.highlight"] || "Every drape tells a story of 180 hours of meticulous hand-weaving.";
+    content["brandStory.highlight"] || "100% Silk Mark Certified • Direct Weaver Prices";
 
   const storyImage =
     tenant.branding.brandStoryImage ||

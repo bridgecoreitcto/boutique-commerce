@@ -20,9 +20,9 @@ export default function AdminWebsitePage() {
     { id: "contactCta", name: "Private Concierge CTA", enabled: true, order: 7 },
   ]);
 
-  const [heroTitle, setHeroTitle] = useState("The Royal Symphony of Indian Silk & Handloom Couture");
+  const [heroTitle, setHeroTitle] = useState("Pure Indian & Handloom Sarees");
   const [heroSubtitle, setHeroSubtitle] = useState(
-    "Handcrafted masterworks woven by master artisans with authentic gold zari, celebrating heritage and timeless elegance for generations."
+    "Handcrafted Kanjeevaram, Gadwal, Pochampally, Uppada & bridal silk sarees at direct weaver prices. 100% pure silk with worldwide doorstep delivery."
   );
 
   const toggleSection = (id: string) => {

@@ -19,45 +19,45 @@ export function StoreExperienceSection({
 }) {
   const { content, ui } = translations;
 
-  const title = content["store.title"] || "Experience the Sanctuary of Silk";
+  const title = content["store.title"] || "Visit Our Hyderabad Store in Chaitanyapuri";
   const description =
     content["store.description"] ||
-    "Step into our boutique for a private, personalized styling session with our master sari draper.";
+    "Visit our store to experience authentic Indian & handloom sarees in person, or connect with us on a 1-on-1 video call shopping session.";
 
   return (
-    <Section variant="default" padding="xl" className="border-t border-[var(--color-border)]">
+    <Section variant="default" padding="xl" className="border-t border-[#EFECE6] bg-white">
       <Container size="xl">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left Info Column */}
           <div className="lg:col-span-6 space-y-6 sm:space-y-8 text-left">
             <Badge variant="gold">
-              {ui["sections.store.badge"] || "Experience The Store"}
+              {ui["sections.store.badge"] || "Visit Hyderabad Store"}
             </Badge>
 
-            <Heading as="h2" size="h1" className="text-[var(--color-primary)]">
+            <Heading as="h2" size="h1" className="text-[#111111]">
               {title}
             </Heading>
 
             <div className="space-y-4">
-              <p className="font-serif italic text-lg sm:text-xl text-[var(--color-accent)] font-normal">
-                &ldquo;Experience the timeless beauty of handloom.&rdquo;
+              <p className="font-serif italic text-lg sm:text-xl text-[#D4AF37] font-medium">
+                &ldquo;Pure Indian Handloom Sarees for Generations.&rdquo;
               </p>
-              <p className="text-sm sm:text-base text-[var(--color-text-secondary)] font-light leading-relaxed">
+              <p className="text-sm sm:text-base text-[#444444] font-normal leading-relaxed">
                 {description}
               </p>
             </div>
 
-            {/* Dark Burgundy Location Card (from artwork) */}
-            <div className="p-5 rounded-[var(--radius-sm)] bg-[var(--color-secondary)] text-white border border-[var(--color-border-gold)]/60 shadow-lg space-y-3">
+            {/* Gold + White Location Card */}
+            <div className="p-5 rounded-[var(--radius-sm)] bg-[#FCFBF7] text-[#111111] border-2 border-[#D4AF37] shadow-sm space-y-3">
               <div className="flex items-start gap-3.5">
-                <div className="p-2.5 rounded-full bg-white/10 text-[var(--color-accent)] shrink-0 border border-[var(--color-border-gold)]/40">
+                <div className="p-2.5 rounded-full bg-white text-[#D4AF37] shrink-0 border-2 border-[#D4AF37] shadow-xs">
                   <MapPin className="h-5 w-5" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--color-accent)]">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#8C6D23]">
                     {tenant.location.storeName}
                   </h4>
-                  <p className="text-xs text-white/90 mt-1 leading-relaxed font-light">
+                  <p className="text-xs text-[#222222] mt-1 leading-relaxed font-medium">
                     {tenant.location.addressLine1}
                     {tenant.location.addressLine2 && `, ${tenant.location.addressLine2}`}
                     <br />

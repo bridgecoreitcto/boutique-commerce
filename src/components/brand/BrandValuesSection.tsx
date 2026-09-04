@@ -11,38 +11,37 @@ import { Badge } from "@/components/common/Badge";
 import { Card } from "@/components/common/Card";
 
 export function BrandValuesSection({
-  tenant,
   translations,
 }: {
-  tenant: TenantConfig;
+  tenant?: TenantConfig;
   locale?: string;
   translations: { ui: TranslationDictionary; content: Record<string, string> };
 }) {
   const { content, ui } = translations;
 
-  const sectionTitle = content["values.title"] || `The ${tenant.branding.brandName} Pillars`;
+  const sectionTitle = content["values.title"] || "Trust of Generations";
 
   const values = [
     {
       icon: LotusIcon,
-      title: content["values.handloom.title"] || "Exclusive Handloom Sarees",
+      title: content["values.handloom.title"] || "100% Handloom Certified",
       description:
         content["values.handloom.description"] ||
-        "Individually hand-crafted by master weavers on generational wooden pitlooms, preserving authentic weaving heritage.",
+        "Woven by skilled generational master weavers on traditional handlooms.",
     },
     {
       icon: LoomIcon,
-      title: content["values.weaves.title"] || "Traditional Weaves",
+      title: content["values.weaves.title"] || "Authentic Handloom Weaves",
       description:
         content["values.weaves.description"] ||
-        "Centuries-old Kanjeevaram Korvai, Banarasi Kadwa, and Paithani techniques woven with genuine zari threads.",
+        "Authentic Kanjeevaram Korvai, Gadwal Zari borders, Pochampally Ikkat, and Uppada Jamdani.",
     },
     {
       icon: QualityRosetteIcon,
-      title: content["values.quality.title"] || "Premium Quality",
+      title: content["values.quality.title"] || "Silk Mark & Quality Assured",
       description:
         content["values.quality.description"] ||
-        "100% pure certified mulberry silk and heirloom-grade craftsmanship backed by rigorous quality appraisal.",
+        "Official Silk Mark certification and rigorous quality inspection on every drape.",
     },
   ];
 

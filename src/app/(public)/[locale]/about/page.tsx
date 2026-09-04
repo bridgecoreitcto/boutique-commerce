@@ -12,8 +12,8 @@ import { ContactCtaSection } from "@/components/contact/ContactCtaSection";
 
 export async function generateMetadata() {
   return {
-    title: "Our Heritage & Artisanal Guilds",
-    description: "Discover the generations of weaver craftsmanship, authentic pitlooms, and real gold zari behind our couture drapes.",
+    title: "About Our Handloom Sarees & Weavers",
+    description: "Discover the generations of weaver craftsmanship and pure zari behind our authentic Indian and handloom sarees.",
   };
 }
 
@@ -31,12 +31,12 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       {/* Editorial Header */}
       <Section variant="surface" padding="lg" className="border-b border-[var(--color-border)] text-center">
         <Container size="md" className="space-y-4">
-          <Badge variant="gold">Generations of Mastery</Badge>
+          <Badge variant="gold">Authentic Handloom</Badge>
           <Heading as="h1" size="display" className="text-[var(--color-primary)]">
-            The Heritage of {tenant.branding.brandName}
+            About {tenant.branding.brandName}
           </Heading>
           <p className="text-sm sm:text-base text-[var(--color-text-secondary)] font-light max-w-xl mx-auto leading-relaxed">
-            Honoring the sacred art of Indian handloom weaving with authentic mulberry silk and real zari craftsmanship.
+            Celebrating the rich tradition of Indian handloom weaving with pure silk, pure cotton, and certified zari.
           </p>
         </Container>
       </Section>
@@ -47,16 +47,16 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 space-y-6">
               <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[var(--color-accent)]">
-                The Sacred Loom
+                Our Weaving Heritage
               </span>
               <Heading as="h2" size="h1" className="text-[var(--color-primary)]">
-                A Symphony of Threads Woven by Master Hands
+                Direct from Traditional Handloom Weavers
               </Heading>
               <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">
-                Every saree in our atelier represents hundreds of hours of dedicated hand-weaving. We partner directly with generational weaver families in historic textile centers like Kanchipuram, Varanasi, Dharmavaram, and Paithan.
+                Every saree at {tenant.branding.brandName} is handwoven with care and patience. We work directly with traditional weaver families across renowned handloom clusters including Kanchipuram, Gadwal, Pochampally, Uppada, and Dharmavaram.
               </p>
               <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">
-                By bypassing industrial intermediaries, we ensure our master artisans receive fair remuneration while preserving ancient pitloom techniques that cannot be replicated by modern machines.
+                By bringing sarees directly from weavers to you, we support artisan families with fair earnings and bring you authentic quality at true direct-loom prices.
               </p>
 
               <div className="grid grid-cols-2 gap-4 pt-4">

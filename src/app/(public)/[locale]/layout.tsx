@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     },
     description:
       tenant.branding.tagline ||
-      "Explore handcrafted luxury handloom sarees, pure Kanjeevaram silks, and Banarasi couture.",
+      "Explore handcrafted Indian and handloom sarees, pure Kanjeevaram silks, Gadwal, Pochampally, and Uppada weaves.",
     alternates: {
       canonical: `/${locale}`,
       languages: tenant.enabledLanguages.reduce((acc, lang) => {

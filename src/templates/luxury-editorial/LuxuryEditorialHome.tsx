@@ -2,6 +2,10 @@ import React from "react";
 import { TemplateProps } from "../types";
 import { LUXURY_EDITORIAL_SECTIONS } from "./sections";
 import { EditorialHero } from "@/components/hero/EditorialHero";
+import { IntroLegacyBanner } from "@/components/brand/IntroLegacyBanner";
+import { HeritageCollectionsGrid } from "@/components/collection/HeritageCollectionsGrid";
+import { CustomerReviewsSection } from "@/components/brand/CustomerReviewsSection";
+import { TrustLogosRibbon } from "@/components/brand/TrustLogosRibbon";
 import { BrandStorySection } from "@/components/brand/BrandStorySection";
 import { BrandValuesSection } from "@/components/brand/BrandValuesSection";
 import { CollectionPreviewSection } from "@/components/collection/CollectionPreviewSection";
@@ -21,7 +25,7 @@ export function LuxuryEditorialHome({
     .sort((a, b) => a.order - b.order);
 
   return (
-    <div className="w-full flex flex-col">
+    <div className="w-full flex flex-col bg-white">
       {activeSections.map((sec) => {
         switch (sec.type) {
           case "hero":
@@ -33,6 +37,33 @@ export function LuxuryEditorialHome({
                 translations={translations}
               />
             );
+          case "introLegacy":
+            return (
+              <IntroLegacyBanner
+                key={sec.id}
+                tenant={tenant}
+                translations={translations}
+              />
+            );
+          case "collectionsGrid":
+            return (
+              <HeritageCollectionsGrid
+                key={sec.id}
+                tenant={tenant}
+                locale={locale}
+                translations={translations}
+              />
+            );
+          case "reviews":
+            return (
+              <CustomerReviewsSection
+                key={sec.id}
+                tenant={tenant}
+                translations={translations}
+              />
+            );
+          case "trustRibbon":
+            return <TrustLogosRibbon key={sec.id} />;
           case "brandStory":
             return (
               <BrandStorySection
